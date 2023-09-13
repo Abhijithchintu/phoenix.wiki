@@ -1,8 +1,3 @@
-
-# BE API and Data Dependency
-
-
-# APIs
 ## Register
 http://localhost:3001/register POST
 req. body:
