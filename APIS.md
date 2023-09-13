@@ -58,14 +58,6 @@ resp body:
 }
 ```
 ## people/getAllRelation?uid={:uid} GET INT
-req body:
-```json
-{
-	"oauth_user_ids": [
-        1, 2, 3, /*..*/
-    ]
-}
-```
 resp body:
 ```json
 {
