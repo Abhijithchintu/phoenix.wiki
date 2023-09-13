@@ -21,6 +21,7 @@ Homepage
     > chat/friends - paginated - will return list of users(with uids) + last message from them (can be used to render sidebar)
         {
             chat >> mysql > table: relations {id, uid, friends, block}
+                  >> people > /getAllRelation?uid={:uid} GET
             chat content >> mongodb > { id, sender_id, message, timeStamp} >> query: get page_size rows, group by friend_id limit 1, limit 10;
             mysql table > user > {uid, username, first_name, last_name} 
                 >> oauth/profiles/basic POST
@@ -113,5 +114,97 @@ resp body:
 	"token_type": "phoenix-oauth-1.0",
 	"expires_in": 600,
 	"refresh_token": "4d14113f8ff601f2ab5646f3647b1ff7693f6e9f8caf0312e9b6fadb26276ffa7f47d4727152a71109f20de225e447e4efad77876a3e0537289768f280be2981"
+}
+```
+## chat/friends GET EXT
+## people/myProfile GET EXT
+## chat/friend/{:uid} GET EXT
+## people/profile/{uid} GET EXT
+## people/action POST EXT
+## chat/chats/search?query={:query} GET EXT
+## people/friends/search?username={:query} GET EXT
+## people/people/search?username={:query}&exclude_friends=true GET EXT
+
+## oauth/profiles/basic POST INT
+req body:
+```json
+{
+	"user_ids": [
+        1, 2, 3, ...
+    ]
+}
+```
+resp body:
+```json
+{
+	"profiles": [
+        {
+            "uid": 12,
+            "user_name": "",
+            "first_name": "",
+            "last_name": "",
+            "mobile": "",
+            "email": ""
+        }
+        ...
+    ]
+}
+```
+## people/getAllRelation?uid={:uid} GET INT
+req body:
+```json
+{
+	"oauth_user_ids": [
+        1, 2, 3, ...
+    ]
+}
+```
+resp body:
+```json
+{
+    "friends": [1, 3, ..],
+    "blocked": [2, 5, ..],
+    "no_relation": [6, 8, ..]
+}
+```
+## oauth/profiles/all-details POST INT
+req body:
+```json
+{
+	"user_ids": [
+        1, 2, 3, ...
+    ]
+}
+```
+resp body:
+```json
+{
+	"profiles": [
+        {
+            "uid": 12,
+            "user_name": "",
+            "first_name": "",
+            "last_name": "",
+            "mobile": "",
+            "email": "",
+            "about": "",
+            ...
+        }
+        ...
+    ]
+}
+```
+
+## oauth/token/verfiy POST INT/EXT
+req body:
+```json
+{
+	"token": "<token>"
+}
+```
+resp body:
+```json
+{
+	"valid": true
 }
 ```
