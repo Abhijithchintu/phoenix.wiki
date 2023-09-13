@@ -116,21 +116,13 @@ resp body:
 	"refresh_token": "4d14113f8ff601f2ab5646f3647b1ff7693f6e9f8caf0312e9b6fadb26276ffa7f47d4727152a71109f20de225e447e4efad77876a3e0537289768f280be2981"
 }
 ```
-## chat/friends GET EXT
-## people/myProfile GET EXT
-## chat/friend/{:uid} GET EXT
-## people/profile/{uid} GET EXT
-## people/action POST EXT
-## chat/chats/search?query={:query} GET EXT
-## people/friends/search?username={:query} GET EXT
-## people/people/search?username={:query}&exclude_friends=true GET EXT
 
 ## oauth/profiles/basic POST INT
 req body:
 ```json
 {
 	"user_ids": [
-        1, 2, 3, ...
+        1, 2, 3, /*..*/
     ]
 }
 ```
@@ -146,7 +138,7 @@ resp body:
             "mobile": "",
             "email": ""
         }
-        ...
+        /*..*/
     ]
 }
 ```
@@ -155,16 +147,16 @@ req body:
 ```json
 {
 	"oauth_user_ids": [
-        1, 2, 3, ...
+        1, 2, 3, /*..*/
     ]
 }
 ```
 resp body:
 ```json
 {
-    "friends": [1, 3, ..],
-    "blocked": [2, 5, ..],
-    "no_relation": [6, 8, ..]
+    "friends": [1, 3, /*..*/],
+    "blocked": [2, 5, /*..*/],
+    "no_relation": [6, 8, /*..*/]
 }
 ```
 ## oauth/profiles/all-details POST INT
@@ -172,7 +164,7 @@ req body:
 ```json
 {
 	"user_ids": [
-        1, 2, 3, ...
+        1, 2, 3, /*..*/
     ]
 }
 ```
@@ -188,9 +180,9 @@ resp body:
             "mobile": "",
             "email": "",
             "about": "",
-            ...
+            /*..*/
         }
-        ...
+        /*..*/
     ]
 }
 ```
@@ -208,3 +200,11 @@ resp body:
 	"valid": true
 }
 ```
+## chat/friends GET EXT
+## people/myProfile GET EXT
+## chat/friend/{:uid} GET EXT
+## people/profile/{uid} GET EXT
+## people/action POST EXT
+## chat/chats/search?query={:query} GET EXT
+## people/friends/search?username={:query} GET EXT
+## people/people/search?username={:query}&exclude_friends=true GET EXT
