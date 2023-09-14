@@ -107,11 +107,117 @@ resp body:
 	"valid": true
 }
 ```
-## chat/friends GET EXT
-## people/myProfile GET EXT
-## chat/friend/{:uid} GET EXT
-## people/profile/{uid} GET EXT
+## chat/chat-list?userid={:uid}&page={:page} GET EXT
+res body
+```json
+{
+    "page": 1,
+    "hasNext": true,
+    "chatList": [
+        {
+            "user_id": "uid[10]",
+            "username": ""
+            "last_message": "lastmessage[10]"
+        }
+        ,
+        /*..*/
+    ]
+}
+```
+## chat/friend/{:uid}&page={:page} GET EXT
+req body
+```json
+{
+    "page": -3, // page numbers can go negative as user can scroll to top
+    "hasNext": true,
+    "hasPrevious": true
+    "messages": [
+        {
+            "message": "",
+            "ts": ""
+        },
+        /*..*/
+    ]
+}
+```
+
+res body
+```json
+{
+    "messages[x]" : "msgs[x]"
+}
+```
+## people/myProfile?uid={:uid} GET EXT
+res body
+```json
+{
+    "uid": 12,
+    "user_name": "",
+    "first_name": "",
+    "last_name": "",
+    "mobile": "",
+    "email": "",
+    "about": "",
+    /*..*/
+}
+```
+## people/profile?uid={:uid} GET EXT
+res body
+```json
+{
+    "uid": 12,
+    "user_name": "",
+    "first_name": "",
+    "last_name": "",
+    "mobile": "",
+    "email": "",
+    "about": "",
+    /*..*/
+}
+```
 ## people/action POST EXT
-## chat/chats/search?query={:query} GET EXT
+req body
+```json
+{
+    "action": "block",
+    "uid": 12
+}
+```
+
+res body
+```json
+{
+    "status": "success"
+}
+```
 ## people/friends/search?username={:query} GET EXT
+resp body:
+```json
+{
+	"profiles": [
+        {
+            "uid": 12,
+            "user_name": "",
+            "first_name": "",
+            "last_name": "",
+        }
+        /*..*/
+    ]
+}
+```
 ## people/people/search?username={:query}&exclude_friends=true GET EXT
+resp body:
+```json
+{
+	"profiles": [
+        {
+            "uid": 12,
+            "user_name": "",
+            "first_name": "",
+            "last_name": "",
+        }
+        /*..*/
+    ]
+}
+```
+## ON HOLD - chat/chats/search?query={:query} GET EXT
